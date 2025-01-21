@@ -4,18 +4,15 @@ TODO
 
 # Modules
 
-SANDAG's Estimates Program consists of two main sections, input data, the main estimates loop, and various utility functions. Detailed methodology for each module are listed in their relevant sub-sections. 
+SANDAG's Estimates Program consists multiple self-contained modules. Think of each module as a black box of sorts, with clearly defined inputs and outputs. To look inside the black box, click on the individual links to each module's sub-page.
 
-## Input Data
-
-| Module | Description | 
-| --- | --- | 
-| Vitals | Aggregate various known birth and death facts local geography | 
-| City Controls | Create population and housing controls for each city | 
-| Tract Level Characteristics | Create tract level population and housing characteristics, primarily from ACS |
-| Region Level Characteristics | Create regional level population and housing characteristics, primarily from PUMS | 
-| Region ASE Controls | Create ASE population controls for the region |
-| Overrides | Create various tables which alter the behavior of the Estimates Program for very unique areas of the county |
+| Module | Input(s) | Output(s) | Description | 
+| --- | --- | --- | --- |
+| Startup | N/A | Region/city controls, region/tract rates, GQ point data | Create various input data which is used by multiple different modules. Additionally copy data from other servers to the local | 
+| Housing and Households | City controls, tract rates, small area housing counts | Housing and households by structure type in each MGRA | Aggregate small area housing counts to the MGRA level, apply tract level occupancy rates to get households, control everything at the city level |
+| Population by Type | City controls, tract rates, MGRA households, GQ point data | Population by type in each MGRA | Apply tract level household size to households to get household population. Group GQ point data to MGRA. Control everything to city controls |
+| Population by ASE | Region controls, region/tract rates, MGRA population by type | Population by type by ASE in each MGRA | Apply region/tract ASE rates to population by type data. Control everything to region controls |
+| Household Characteristics | Region controls, tract rates, MGRA households, MGRA population by type by ASE | MGRA household characteristics including by household income, by household size, by number of workers in household, and by number of children in household | Apply tract level household characteristic rates to MGRA households. Control everything to the region |
 
 ## Estimates Program
 
