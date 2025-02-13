@@ -1,3 +1,11 @@
-# Housing and Households
+# Inputs
+
+TODO
+
+# Outputs
+
+TODO
+
+# Description
 
 TODO
