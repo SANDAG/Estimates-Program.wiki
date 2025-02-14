@@ -20,6 +20,8 @@ The following table contains a high-level overview of each module, including the
 | [Household Characteristics](https://github.com/SANDAG/Estimates-Program/wiki/Household-Characteristics)             | Region controls, tract rates, MGRA households, MGRA population by type by ASE | MGRA household characteristics which bin households by income, size, number of workers, and number of children | Apply tract level household characteristic rates to MGRA households. Control everything to the region                                            |
 | [Staging](https://github.com/SANDAG/Estimates-Program/wiki/Staging)                                                 | MGRA level data for population, housing, and households                       | N/A                                                                                                            | Move data from the Estimates development server into the staging server with proper versioning information                                       |
 
-The order in which tables are listed above is the same order in which the modules are automatically run. That's not to say that every module is fully dependent on the module above it. The web of dependencies means that depending on the desired output, certain modules can be skipped 
+In graph form, the web of dependencies is as follows:
 
-TODO: Flowchart image, the actual flowchart will have to be saved locally in this repo, probably using Draw.io
+![Module IO drawio](https://github.com/user-attachments/assets/7105a4af-c79d-47c6-a1e0-653988c468ec)
+
+A hint for the aspiring programmer attempting to alter the above graph. You will need to clone this wiki locally in order to access the saved flowchart used for the above graph. The file name is `Module IO.drawio`. The program used to create and edit the flowchart is [drawio, specifically the desktop version](https://github.com/jgraph/drawio-desktop). Fear not the sharing of sensitive data, this is a fully free and offline flow-charting software. After making changes, export to `svg` then replace the image
