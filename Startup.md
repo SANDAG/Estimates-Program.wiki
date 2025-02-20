@@ -4,6 +4,31 @@ The Startup module has no inputs
 
 # Outputs
 
+## Special MGRAs
+
+Certain MGRAs contain special kinds of population or housing and so thus must be treated differently. There are three different situations which are labeled by this output table:
+1. MGRAs with prison population
+2. MGRAs with senior only population. This is not referring to retirement home businesses, but rather to full neighborhoods which are restricted to seniors (TODO: Isn't it actually 55+?)
+3. MGRAs with military dependent population (TODO: [#25](https://github.com/SANDAG/Estimates-Program/issues/25))
+
+Thankfully, no MGRAs contain a mix of special populations + regular populations, so there is no additional complexity required to separate them out. What this means is that if an MGRA is labeled as being `male_adult_prison`, then MGRA contains only male adult prisoners. If an MGRA is labeled as being `senior`, then the MGRA contains only senior population
+
+## City Controls for Population, Housing, and Households
+
+The exact variables contained in our city controls are population by housing type (household, military group quarters, college group quarters, prison group quarters, and all other group quarters) and housing/households by structure type (single family detached, single family multiple units, multiple family, and mobile homes). A large number of these variables are directly copied from or derived from data provided by the California Department of Finance's E-5 product (DOF E-5). We always use the most recent vintage of the DOF E-5 data product.
+
+The only other data source used for our city controls is our official count of dwelling units from the `LUDU` (Land Use and Dwelling Units) tables. These tables are created directly from San Diego County Tax Assessor data, with some minor corrections regarding exact unit counts and land use codes. We consider our `LUDU` housing unit counts to be more accurate than what is provided to us by the Census Bureau and from the CA DOF.
+
+The following table explicitly gives the data source of every variable or variables and any relevant transformations
+
+| Variable(s)        | Data Source | Description                                                                                                                                                                                    | 
+|--------------------|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Population by type | CA DOF E-5  | Population by type for each city. Data is a direct copy of CA DOF E-5                                                                                                                          | 
+| Housing by type    | LUDU        | Housing structures by type for each city. Data is a aggregated to the city level from LUDU, but is otherwise a direct copy                                                                     | 
+| Households by type | Derived     | Households by type for each city. CA DOF E-5 additionally provides a generic occupancy rate for each city. The occupancy rate is applied to the city housing by type to get households by type |
+
+Yes, this does mean that we apply a generic occupancy rate, which is for all housing structures of any type, to housing stock by type. We definitely lose some granularity in the data as a result, we may change this methodology. For discussion of the issue, see [#28](https://github.com/SANDAG/Estimates-Program/issues/28)
+
 ## Regional Group Quarters Age/Sex/Ethnicity Distribution
 
 The regional group quarters age/sex/ethnicity distribution is split by the standard sex/eth categories, but also uses single year of age as opposed to our standard age groups. Additionally, the data is split by every kind of group quarters population, including college, military, prison, and all other group quarters. 
