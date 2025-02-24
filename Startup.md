@@ -13,6 +13,24 @@ Certain MGRAs contain special kinds of population or housing and so thus must be
 
 Thankfully, no MGRAs contain a mix of special populations + regular populations, so there is no additional complexity required to separate them out. What this means is that if an MGRA is labeled as being `male_adult_prison`, then MGRA contains only male adult prisoners. If an MGRA is labeled as being `senior`, then the MGRA contains only senior population
 
+## ACS Derived Tables
+
+Each of these ACS derived tables has similar methodology to each other, so the tables are included here in one large section. For the most part, the methodology involves combining two or more ACS tables to get tract level "rates", which can then be applied to other geographies. For example, if we compute the distribution of households by household income for a tract, we can assume that for every MGRA in the tract, the household income distribution will roughly match that of the parent tract.
+
+Also note that Estimates and the ACS have different release schedules. This means that the most recent year of data we release is not based on the same year of ACS data. For example, in the 2023 Estimates, we released data for 2020-2023. The years 2020-2022 were directly derived from the respective year of ACS data. However, for 2023, we re-used 2022 data as the ACS had not yet released new data. This fact is reflected in all the below tables, as the final year of ACS data will be duplicated.
+
+### Tract level occupancy rates by structure type
+
+Occupancy rates are derived from two ACS tables, [B25025 | UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25024?q=B25024) and [B25032 | TENURE BY UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25032?q=B25032). From the first table, we get ACS housing structures by structure type. From the second table, we get ACS households by structure type. Simply dividing the two gets us tract level occupancy rate by structure type
+
+$$\forall t \in \text{San Diego Tracts}, \forall st \in \text{Structure Types}; \text{Occupancy Rate}_{t,st} = \frac{\text{Households}_{t,st}}{\text{Housing Structures}_{t,st}}$$
+
+To avoid any divide by zero errors, we set the occupancy rate to `NULL` if the housing structures is also zero. But here we actually run into a point of conflict between ACS and SANDAG. For some tracts, the ACS thinks there are no housing structures therefore there is `NULL` occupancy rate. But SANDAG thinks there are housing structures. Generally speaking, we trust our housing counts more than the ACS counts, so we still need to find some occupancy rate for these tracts. For simplicity, we just use the regional structure type specific occupancy rate.
+
+$$\forall st \in \text{Structure Types}; \text{Regional Occupancy Rate}_{st} = \frac{\sum \text{Households}_{st}}{\sum \text{Housing Structures}_{st}}$$
+
+Finally, the most recent year of data is duplicated due to differing release schedules between SANDAG and the ACS
+
 ## City Controls for Population, Housing, and Households
 
 The exact variables contained in our city controls are population by housing type (household, military group quarters, college group quarters, prison group quarters, and all other group quarters) and housing/households by structure type (single family detached, single family multiple units, multiple family, and mobile homes). A large number of these variables are directly copied from or derived from data provided by the California Department of Finance's E-5 product (DOF E-5). We always use the most recent vintage of the DOF E-5 data product.
@@ -37,7 +55,7 @@ With respect to military, the distribution is further split by:
 * Military group quarters, as in those who are actively living in group quarters facilities on military bases
 * Military dependent population, as in the families of active duty military who do not live in group quarters facilities. This is not a group quarters distribution, but it is included here anyway do to the similarity of processing
 
-The reason we require military dependent population is that in a few military bases, such as Camp Pendelton and Miramar (TODO: Verify), families of active duty military live on base. The military dependent age/sex/ethnicity distribution is very different from the general household population distribution. 
+The reason we require military dependent population is that in a few military bases, such as Camp Pendleton and Miramar (TODO: Verify), families of active duty military live on base. The military dependent age/sex/ethnicity distribution is very different from the general household population distribution. 
 
 With respect to prison, the distribution is further split by prison type, including distributions for juvenile male, mixed gender juvenile, male adult, and female adult. In the case that a prison contains both juvenile and adult population, such as in the East Mesa Facilities, the distributions will be mixed according to the population in each separate facility. Also note that there are no juvenile female facilities, which is why there is a mixed gender juvenile distribution.
 
