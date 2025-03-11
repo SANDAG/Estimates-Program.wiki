@@ -65,6 +65,13 @@ To avoid any divide by zero errors, we set the household income distribution to 
 \forall hhi \in \text{Household Income Category}; \text{Regional Household Income Distribution}_{hhi} = \frac{\sum \text{Households in Income Category}_{st}}{\sum \text{Households}_{st}}
 ```
 
+### Tract level single year of age/sex/ethnicity distribution
+
+This is by far the most complicated piece input data, given how the ACS doesn't exactly provide the data we need and so some cursed table manipulation must be done. At a high level, this data is created by doing:
+1. Get our initial ASE estimates from the ACS tables `B01001*`, where the `*` takes the values of [`A`](https://data.census.gov/table?q=B01001A), [`B`](https://data.census.gov/table?q=B01001B), [`C`](https://data.census.gov/table?q=B01001C), [`D`](https://data.census.gov/table?q=B01001D), [`E`](https://data.census.gov/table?q=B01001E), [`F`](https://data.census.gov/table?q=B01001F), [`G`](https://data.census.gov/table?q=B01001G), and [`I`](https://data.census.gov/table?q=B01001I)
+2. The `B01001*` has two issues, the first of which is that the age categories are larger than we want. For example, the data is grouped to the age group of "55 to 64", instead of being split into "55 to 59", "60 and 61", and "62 to 64". In order to split the age groups, we use the table of [`B01001`](https://data.census.gov/table?q=B01001).
+3. The second issue with `B01001*` is that technically, the race categories they use are not exactly what we use. For example, the table [B01001 | Sex by Age (White Alone)](https://data.census.gov/table?q=B01001A) seems to match our race category of "Non-Hispanic White", but the table actually includes the both "Hispanic White" and "Non-Hispanic White". In order to filter out this population, we use the table [B03002 | Hispanic or Latino Origin by Race](https://data.census.gov/table?q=B03002)
+
 ## City Controls for Population, Housing, and Households
 
 The exact variables contained in our city controls are population by housing type (household, military group quarters, college group quarters, prison group quarters, and all other group quarters) and housing/households by structure type (single family detached, single family multiple units, multiple family, and mobile homes). A large number of these variables are directly copied from or derived from data provided by the California Department of Finance's E-5 product (DOF E-5). We always use the most recent vintage of the DOF E-5 data product.
