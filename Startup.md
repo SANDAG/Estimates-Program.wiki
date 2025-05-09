@@ -4,18 +4,28 @@ The Startup module has no inputs
 
 # Outputs
 
-# MGRA XREF
+# MGRA XREF (`[inputs].[mgra]`)
 
 TODO
 
-## Special MGRAs
+## Special MGRAs (`[inputs].[special_mgras]`)
 
 Certain MGRAs contain special kinds of population or housing and so thus must be treated differently. There are three different situations which are labeled by this output table:
-1. MGRAs with prison population
-2. MGRAs with senior only population. This is not referring to retirement home businesses, but rather to full neighborhoods which are restricted to seniors (TODO: Isn't it actually 55+?)
-3. MGRAs with military dependent population (TODO: [#25](https://github.com/SANDAG/Estimates-Program/issues/25))
+1. MGRAs with prison population, aka `Group Quarters - Institutional Correctional Facilities`
+2. MGRAs with only active duty military population, aka `TODO`
+2. MGRAs with senior only population, aka `TODO`. Note that most senior communities are age restricted to 55+, with a few exceptions for 45+ communities.
 
-Thankfully, no MGRAs contain a mix of special populations + regular populations, so there is no additional complexity required to separate them out. What this means is that if an MGRA is labeled as being `male_adult_prison`, then MGRA contains only male adult prisoners. If an MGRA is labeled as being `senior`, then the MGRA contains only senior population
+Each row of this table contains the following information (table metadata columns not included)
+
+| Column         | Description                                                      |
+|----------------|------------------------------------------------------------------|
+| `[mgra15]`     | The MGRA15 number that these age/sex restrictions are applied to |
+| `[start_year]` | The year inclusive that these restrictions start applying in     |
+| `[end_year]`   | The year inclusive that these restrictions stop applying in      |
+| `[pop_type]`   | The type of population the restrctions apply to                  |
+| `[sex]`        | (Optional) The sex the population must be                        |
+| `[min_age]`    | (Optional) The minimum age inclusive the population can be       |
+| `[max_age]`    | (Optional) The maximum age inclusive the population can be       |
 
 # Description
 
