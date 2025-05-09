@@ -18,6 +18,4 @@ To avoid any divide by zero errors, we set the household size to `NULL` if the h
 \text{Regional Household Size} = \frac{\sum \text{Household Population}}{\sum \text{Households}}
 ```
 
-Finally, the most recent year of data is duplicated due to differing release schedules between SANDAG and the ACS
-
 # Description

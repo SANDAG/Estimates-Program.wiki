@@ -18,8 +18,6 @@ To avoid any divide by zero errors, we set the occupancy rate to `NULL` if the h
 \forall st \in \text{Structure Types}; \text{Regional Occupancy Rate}_{st} = \frac{\sum \text{Households}_{st}}{\sum \text{Housing Structures}_{st}}
 ```
 
-Finally, the most recent year of data is duplicated due to differing release schedules between SANDAG and the ACS
-
 # Description
 
 TODO
