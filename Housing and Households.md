@@ -1,8 +1,16 @@
 # Inputs
 
-TODO
+The Housing and Households module uses only one input from previous modules:
+
+| Input                         | Module Source | Usage                                                                   |
+|-------------------------------|---------------|-------------------------------------------------------------------------| 
+| MGRA XREF (`[inputs].[mgra]`) | Startup       | Used to merge MGRA level housing stock with tract level occupancy rates |
 
 # Outputs
+
+## MGRA level housing stock
+
+TODO: Integration of LUDU overrides
 
 ## Tract level occupancy rate by structure type
 
@@ -17,7 +25,3 @@ To avoid any divide by zero errors, we set the occupancy rate to `NULL` if the h
 ```math
 \forall st \in \text{Structure Types}; \text{Regional Occupancy Rate}_{st} = \frac{\sum \text{Households}_{st}}{\sum \text{Housing Structures}_{st}}
 ```
-
-# Description
-
-TODO

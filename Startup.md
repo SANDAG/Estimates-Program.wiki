@@ -4,9 +4,11 @@ The Startup module has no inputs
 
 # Outputs
 
-# MGRA XREF (`[inputs].[mgra]`)
+## MGRA XREF (`[inputs].[mgra]`)
 
-TODO
+Create the MGRA cross-reference which will be used for every year of data in the Estimates run. Since the MGRA is the smallest geography we have, it nicely nests up to every larger geography, which are currently limited to the 2010 Census Tracts, 2020 Census Tracts, and 2020 Cities. 
+
+All XREFs are pulled from the `[GeoAnalyst]` database, rather than `[demographic_warehouse]`, due to the better documentation of XREF source and methodology. As we are currently on MGRA15, the 2020 Census Tract and 2020 Cities xref are simple many-to-one relationships. However, the MGRA15 to 2010 Census Tract is actually a many-to-many relationship, which the Estimates Program is not currently equipped to deal with. Instead, special work was done to create a many-to-one relationship between MGRA15 and 2010 Census Tracts, all of which is documented in the `[GeoAnalyst]` project (link: TODO as there is currently no GitHub repo for this).
 
 ## Special MGRAs (`[inputs].[special_mgras]`)
 
@@ -26,7 +28,3 @@ Each row of this table contains the following information (table metadata column
 | `[sex]`        | (Optional) The sex the population must be                        |
 | `[min_age]`    | (Optional) The minimum age inclusive the population can be       |
 | `[max_age]`    | (Optional) The maximum age inclusive the population can be       |
-
-# Description
-
-TODO
