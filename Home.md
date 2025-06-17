@@ -19,6 +19,8 @@ The following table contains a high-level overview of each module, including the
 | [Household Characteristics](https://github.com/SANDAG/Estimates-Program/wiki/Household-Characteristics)             | TODO                                                                                          | TODO                                                  | TODO                                                                                                                                                 |
 | [Staging](https://github.com/SANDAG/Estimates-Program/wiki/Staging)                                                 | TODO                                                                                          | N/A                                                   | TODO                                                                                                                                                 |
 
+Additionally, all modules use shared functionality, which is stored in the [Utility](https://github.com/SANDAG/Estimates-Program/wiki/Utility) module. This module does not do any module I/O, instead containing helper functions for rounding/integerization, and a handler for reading ACS data from years which have not yet been released
+
 In graph form, the web of dependencies is as follows (TODO: Update after all modules are complete):
 
 ![Module IO drawio](https://github.com/user-attachments/assets/7105a4af-c79d-47c6-a1e0-653988c468ec)
