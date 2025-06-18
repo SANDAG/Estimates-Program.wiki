@@ -1,6 +1,10 @@
 # SANDAG Estimates Program
 
-TODO
+SANDAG has produced annual population and housing estimates since 1974. These estimates provide both internal and external customers with sub-jurisdiction-level information about population, housing, demographic, and household characteristics from a composite of data sources. They supplement the decennial census and American Community Survey datasets for the San Diego region.
+
+As new input data used to calculate the estimates—such as new releases from the Census Bureau, SANDAG’s Land Use and Dwelling Unit Inventory, or the California Department of Finance—are made available each year, we provide new editions of our estimates. It is a best practices to use the most recent release available.
+
+Find SANDAG’s estimates products on the [Open Data Portal](https://opendata.sandag.org/stories/s/g7b3-cqbq).
 
 # Modules
 
