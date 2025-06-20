@@ -2,7 +2,7 @@
 
 | Input                                          | Module Source  | Usage                                                                              |
 |------------------------------------------------|----------------|------------------------------------------------------------------------------------| 
-| MGRA cross-reference (`[inputs].[mgra]`)       | Startup        | Used to merge MGRA level housing stock with tract level occupancy rates            |
+| MGRA cross-reference (`[inputs].[mgra]`)       | Startup        | Used to merge MGRA values with tract rates and city controls                       |
 | Point geometry housing stock by land use       | External (LUDU)| Generate counts of housing units by structure type within each MGRA                |
 | Census tract occupancy rates by structure type | External (ACS) | Apply to housing units to create households by structure type within each MGRA     |
 | City total occupancy rate controls             | External (DOF) | Adjust households to match overall occupancy rate by city                          |
