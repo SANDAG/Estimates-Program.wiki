@@ -55,5 +55,28 @@ City level total occupancy controls are directly pulled from the [California Dep
 ```
 
 # Outputs
+## Housing by structure type in each MGRA (`[outputs].[hs]`)
+MGRA housing stock by structure type. Generated from SANDAG's LUDU point layer, mapping land use codes to structure types.
 
-TODO: Transformations to get MGRA housing stock (none) and MGRA households (some)
+Each row of this table contains the following information:
+
+| Column             | Description                                                      |
+|--------------------|------------------------------------------------------------------|
+| `[run_id]`         | Estimates run identifier                                         |
+| `[year]`           | Year within estimates run                                        |
+| `[mgra]`           | The Master Geographic Reference Area (MGRA)                      |
+| `[structure_type]` | Housing unit structure type                                      |
+| `[value]`          | Number of housing units                                          |
+
+## Households by structure type in each MGRA (`[outputs].[hh]`)
+MGRA households by structure type. Calculated by applying census tract occupancy rates by structure type to MGRA housing stock by structure type and controlling overall occupancy rates at the city level to controls from the DOF.
+
+Each row of this table contains the following information:
+
+| Column             | Description                                                      |
+|--------------------|------------------------------------------------------------------|
+| `[run_id]`         | Estimates run identifier                                         |
+| `[year]`           | Year within estimates run                                        |
+| `[mgra]`           | The Master Geographic Reference Area (MGRA)                      |
+| `[structure_type]` | Housing unit structure type household resides in                 |
+| `[value]`          | Number of households                                             |
