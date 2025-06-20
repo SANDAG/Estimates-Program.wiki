@@ -45,4 +45,27 @@ To avoid divide by zero errors, the average household size is set to NULL if hou
 
 City level household population controls are directly pulled from the [California Department of Finance (DOF) Estimates](https://dof.ca.gov/forecasting/demographics/estimates/). For years 2010-2019, data is pulled from the most recent E-8 product at the time. For years 2020+, data is pulled from the most recent E-5 product at the time.
 
-# Description
+# Outputs
+## Population by housing type in each MGRA
+MGRA population by housing type. Group quarters housing types calculated by aggregating group quarters points to MGRAs and controlling overall group quarters at the city level to controls from the DOF. Household population calculated by taking MGRA households, applying census tract average household sizes, and controlling household population at the city level to controls from the DOF.
+
+### Group Quarters population by housing type in each MGRA (`[outputs].[gq]`)
+Each row of this table contains the following information:
+
+| Column             | Description                                                      |
+|--------------------|------------------------------------------------------------------|
+| `[run_id]`         | Estimates run identifier                                         |
+| `[year]`           | Year within estimates run                                        |
+| `[mgra]`           | The Master Geographic Reference Area (MGRA)                      |
+| `[gq_type]`        | Group quarters housing type                                      |
+| `[value]`          | Number of persons living in group quarters                       |
+
+### Household population in each MGRA (`[outputs].[hhp]`)
+Each row of this table contains the following information:
+
+| Column             | Description                                                      |
+|--------------------|------------------------------------------------------------------|
+| `[run_id]`         | Estimates run identifier                                         |
+| `[year]`           | Year within estimates run                                        |
+| `[mgra]`           | The Master Geographic Reference Area (MGRA)                      |
+| `[value]`          | Household population                                             |
