@@ -1,11 +1,5 @@
 # Inputs
-
-TODO: MGRA level data for population, housing, and households
+The Staging module has no inputs.
 
 # Outputs
-
-Staging has no output data
-
-# Description
-
-TODO
+Marks the estimates run as completed in the production database.
