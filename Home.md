@@ -25,7 +25,7 @@ In graph form, the web of dependencies is as follows:
 
 ![Module IO](https://github.com/user-attachments/assets/42076867-fc00-469a-848c-98cd25cf7f42)
 
-Additionally, shared functionalities across modules are stored in the [Utility](https://github.com/SANDAG/Estimates-Program/wiki/Utility) module. This module solely contains software configurations specified in the `config.yml`, helper functions for rounding and integerization, as well as a handler allowing the program to use earlier American Community Survey (ACS) 5-year releases if the current year's release is unavailable.
+Additionally, shared functionalities across modules are stored in the [Utility](https://github.com/SANDAG/Estimates-Program/wiki/Utility) module. This module solely contains software configurations specified in the `config.yml`, helper functions for rounding and integerization, as well as a handler allowing the program to use earlier American Community Survey (ACS) 5-year releases if the current year release is unavailable.
 
 ### A Note on ACS 5-year Detailed Tables
 
