@@ -45,6 +45,10 @@ Further filtering is done to identify specific GQ types:
 |                   | Institutional Correctional Facilities | `[RELSHIPP] = '37' AND [DIS] = '2' AND [AGEP] >= 10` |
 |                   | Other                                 | all other group quarters persons                     |
 
+## Regional age/sex/ethnicity controls for total population
+The regional age/sex/ethnicity controls are derived from the most recent [California Department of Finance Projections](https://dof.ca.gov/forecasting/demographics/projections/) P-3 product available at the time. 
+
+
 # Outputs
 
 ## Tract level single year of age/sex/ethnicity distribution
