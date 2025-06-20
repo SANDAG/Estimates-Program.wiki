@@ -3,7 +3,7 @@ The population by age/sex/ethnicity by housing type module is the most complex m
 
 | Input                                      | Module Source          | Usage                                                               |
 |--------------------------------------------|------------------------|---------------------------------------------------------------------| 
-| [Regional age sex ethnicity controls by housing type](https://github.com/SANDAG/Estimates-Program/wiki/Population-by-Age-Sex-Ethnicity-%E2%80%90-Regional-age-sex-ethnicity-controls-by-housing-type) | Population by Age/Sex/Ethnicity | Regional controls used in IPF process to generate MGRA level population by age/sex/ethnicity by housing type |
+| [Regional age sex ethnicity controls by housing type](https://github.com/SANDAG/Estimates-Program/wiki/Regional-age-sex-ethnicity-controls-by-housing-type) | Population by Age/Sex/Ethnicity | Regional controls used in IPF process to generate MGRA level population by age/sex/ethnicity by housing type |
 
 
 ## Tract level single year of age/sex/ethnicity distribution
