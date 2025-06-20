@@ -1,6 +1,13 @@
 # Inputs
 
-TODO
+| Input                                      | Module Source          | Usage                                                              |
+|--------------------------------------------|------------------------|--------------------------------------------------------------------| 
+| MGRA cross-reference (`[inputs].[mgra]`)   | Startup                | Used to merge MGRA level values with tract rates and city controls |
+| Point geometry group quarters by type      | External (LUDU)        | Generate counts of group quarters by type within each MGRA         |
+| City total group quarters controls         | External (DOF)         | Apply to group quarters to match total group quarters by city      |
+| Households in each MGRA (`[outputs].[hh]`) | Housing and Households | Used to generate household population                              |
+| Census tract average household size        | External (ACS)         | Apply to households to create household population                 |
+| City household population controls         | External (DOF)         | Adjust household population to match household population by city  |
 
 # Outputs 
 
