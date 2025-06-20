@@ -1,18 +1,15 @@
 # Inputs
 
-The Housing and Households module uses only one input from previous modules:
+| Input                                          | Module Source  | Usage                                                                              |
+|------------------------------------------------|----------------|------------------------------------------------------------------------------------| 
+| MGRA cross-reference (`[inputs].[mgra]`)       | Startup        | Used to merge MGRA level housing stock with tract level occupancy rates            |
+| Point geometry housing stock by land use       | External (LUDU)| Generate counts of housing units by structure type within each MGRA                |
+| Census tract occupancy rates by structure type | External (ACS) | Apply to housing units to create households by structure type within each MGRA     |
+| City total occupancy rate controls             | External (DOF) | Adjust households to match overall occupancy rate by city                          |
 
-| Input                         | Module Source | Usage                                                                   |
-|-------------------------------|---------------|-------------------------------------------------------------------------| 
-| MGRA XREF (`[inputs].[mgra]`) | Startup       | Used to merge MGRA level housing stock with tract level occupancy rates |
+## Point geometry housing stock by land use
 
-Outside the MGRA XREF, the Hosuing and Households module creates additional input data for internal use only
-
-## MGRA level housing stock
-
-MGRA level housing stock is both an input and an output of this module, but is listed here due to its importance. MGRA housing stock is simply aggregated from SANDAG's LUDU from the LCKey level to the MGRA level. To ensure that housing stock is assigned to the correct MGRA even through LCKey and MGRA boundary changes, we use LCKey points, which are joined to MGRAs when the point is within the MGRA
-
-Additionally, as LUDU has land use codes instead of structure types, a mapping between the two is used, which is copied below. Note that just because a land use is listed does not imply there are actual housing units on that land use. Most of the included land uses are as a just in case measure
+MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit (LUDU) dataset to the MGRA level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year.
 
 | Land Use Code (inclusive) | Land Use Description                           | Structure Type                |
 |---------------------------|------------------------------------------------|-------------------------------|
@@ -39,23 +36,23 @@ Additionally, as LUDU has land use codes instead of structure types, a mapping b
 | 9600                      | Specific plan area                             | ???                           |
 | 9700 to 9799              | Mixed use                                      | Multi-Family                  |
 
-## Tract level occupancy rate by structure type
+## Census tract occupancy rates by structure type
 
-Occupancy rates are derived from two ACS tables, [B25025 | UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25024?q=B25024) and [B25032 | TENURE BY UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25032?q=B25032). From the first table, we get ACS housing structures by structure type. From the second table, we get ACS households by structure type. Simply dividing the two gets us tract level occupancy rate by structure type
+Occupancy rates are derived from two ACS tables, [B25025 | UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25024?q=B25024) and [B25032 | TENURE BY UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25032?q=B25032). The first table provides housing structures by structure type. The second table provides households by structure type. Dividing the two provides census tract occupancy rates by structure type.
 
 ```math
 \forall t \in \text{San Diego Tracts}, \forall st \in \text{Structure Types}; \text{Occupancy Rate}_{t,st} = \frac{\text{Households}_{t,st}}{\text{Housing Structures}_{t,st}}
 ```
 
-To avoid any divide by zero errors, we set the occupancy rate to `NULL` if the housing structures is also zero. But here we actually run into a point of conflict between ACS and SANDAG. For some tracts, the ACS thinks there are no housing structures therefore there is `NULL` occupancy rate. But SANDAG thinks there are housing structures. Generally speaking, we trust our housing counts more than the ACS counts, so we still need to find some occupancy rate for these tracts. For simplicity, we just use the regional structure type specific occupancy rate.
+To avoid divide by zero errors, the occupancy rate is set to `NULL` if housing structures are zero within a census tract and structure type. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract and structure type, the ACS may have no housing units and a `NULL` occupancy rate while SANDAG's LUDU contains housing units. In this situation, the regional occupancy rate by structure is used.
 
 ```math
 \forall st \in \text{Structure Types}; \text{Regional Occupancy Rate}_{st} = \frac{\sum \text{Households}_{st}}{\sum \text{Housing Structures}_{st}}
 ```
 
-## City level occupancy controls
+## City total occupancy rate controls
 
-City level occupancy controls are directly pulled from the DOF. For years between 2010 and 2019, data is pulled from the most recent E-8. For years 2020+, data is pulled from the most recent E-5. As the DOF data actually lists the vacancy rate for each city and not the occupancy rate, we subtract
+City level total occupancy controls are directly pulled from the [California Department of Finance (DOF) Estimates](https://dof.ca.gov/forecasting/demographics/estimates/). For years 2010-2019, data is pulled from the most recent E-8 product at the time. For years 2020+, data is pulled from the most recent E-5 at the time. Note the DOF provides vacancy rates so occupancy rates are derived by simple subtraction.
 
 ```math
 \forall c \in \text{San Deigo Cities}; \text{Occupancy Rate}_c = 1 - \text{Vacancy Rate}_c
