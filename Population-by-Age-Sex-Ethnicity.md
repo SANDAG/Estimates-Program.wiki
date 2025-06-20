@@ -46,10 +46,13 @@ Further filtering is done to identify specific GQ types:
 |                   | Other                                 | all other group quarters persons                     |
 
 ## Regional age/sex/ethnicity controls for total population
-The regional age/sex/ethnicity controls are derived from the most recent [California Department of Finance Projections](https://dof.ca.gov/forecasting/demographics/projections/) P-3 product available at the time. 
+The regional age/sex/ethnicity controls for total population are derived from the most recent [California Department of Finance Projections](https://dof.ca.gov/forecasting/demographics/projections/) P-3 product available at the time. 
 
+# Outputs - Regional age/sex/ethnicity controls by housing type
+The regional age/sex/ethnicity controls for total population from the DOF are scaled to match the total population, derived from the estimates output of regional population by housing type. Subsequently, regional group quarters age/sex/ethnicity population by type is calculated by applying the distributions from the 5-year ACS PUMS to the regional population by housing type. Finally, regional household age/sex/ethnicity population is calculated as the remainder of the scaled regional age/sex/ethnicity controls for total population and the regional group quarters age/sex/ethnicity population by type.
 
-# Outputs
+While not an official output of the module, the regional age/sex/ethnicity controls by housing type are stored in the `[inputs].[controls_ase]` table for review and debugging purposes.
+
 
 ## Tract level single year of age/sex/ethnicity distribution
 
