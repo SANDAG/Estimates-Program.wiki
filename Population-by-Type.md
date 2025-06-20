@@ -11,10 +11,10 @@
 | City household population controls         | External (DOF)         | Adjust household population to match household population by city   |
 
 ## MGRA cross-reference (`[inputs].[mgra]`)
-See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup)
+See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
 
 ## Special MGRAs (`[inputs].[special_mgras]`)
-See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup)
+See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
 
 ## Point geometry group quarters by type
 MGRA group quarters by type is aggregated from SANDAG's point geometry group quarters dataset to the MGRA level. To ensure that group quarters by type is assigned to the correct MGRA, a spatial join is used to match the group quarters point geometries to MGRA polygons. The special MGRAs table (`[inputs].[special_mgras]`) is used to identify instances of "Group Quarters - Other" that should be mapped to "Group Quarters - Institutional Correctional Facilities".
@@ -35,7 +35,7 @@ the first table provides households. The seconds table provides household popula
 \forall t \in \text{San Diego Tracts}; \text{Household Size}_t = \frac{\text{Household Population}_t}{\text{Households}_t}
 ```
 
-To avoid divide by zero errors, the average household size is set to NULL if households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a NULL average household size while SANDAG's LUDU contains housing units. In this situation, the regional average household size is used.
+To avoid divide by zero errors, the average household size is set to `NULL` if households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a `NULL` average household size while SANDAG's LUDU contains housing units. In this situation, the regional average household size is used.
 
 ```math
 \text{Regional Household Size} = \frac{\sum \text{Household Population}}{\sum \text{Households}}
