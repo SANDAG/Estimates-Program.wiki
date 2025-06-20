@@ -7,6 +7,9 @@
 | Census tract occupancy rates by structure type | External (ACS) | Apply to housing units to create households by structure type within each MGRA     |
 | City total occupancy rate controls             | External (DOF) | Adjust households to match overall occupancy rate by city                          |
 
+## MGRA cross-reference (`[inputs].[mgra]`)
+See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup)
+
 ## Point geometry housing stock by land use
 
 MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit (LUDU) dataset to the MGRA level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year. Land use code definitions are maintained by SANDAG's Geographic Information Systems (GIS) team with the most recent definitions [available here](https://www.sandag.org/regional-plan/sustainable-growth-and-development/land-use).
