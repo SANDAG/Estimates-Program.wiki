@@ -4,7 +4,7 @@ The Startup module has no inputs.
 
 # Outputs
 
-## MGRA Geography and Cross-Reference (`[inputs].[mgra]`)
+## MGRA Geography and Cross-reference (`[inputs].[mgra]`)
 
 Create the Master Geographic Reference Area (MGRA) geography and cross-reference, used for every year of an Estimates run. The MGRA is the base unit of geography and nests within the larger geographies used by the Estimates Program. As of now, these geographies are the census tracts and jurisdictions within San Diego County. Cross-references are pulled from SANDAG's internal `[GeoAnalyst]` database, which contains the documentation and methodology used to generate the cross-references.
 
