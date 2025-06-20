@@ -44,3 +44,24 @@ To avoid divide by zero errors, the households by size distribution is set to NU
 ```math
 \forall hhs \in \text{Household Size Category}; \text{Regional Household Size Distribution}_{hhs} = \frac{\sum \text{Households in Size Category}_{hhs}}{\sum \text{Households}}
 ```
+
+# Outputs (`[outputs].[hh_characteristics]`)
+
+Each row of this table contains the following information:
+
+| Column             | Description                                                      |
+|--------------------|------------------------------------------------------------------|
+| `[run_id]`         | Estimates run identifier                                         |
+| `[year]`           | Year within estimates run                                        |
+| `[mgra]`           | The Master Geographic Reference Area (MGRA)                      |
+| `[metric]`         | Household characteristic category                                |
+| `[value]`          | Number of households                                             |
+
+## Households by income category in each MGRA
+MGRA households by income category. Calculated by applying census tract distributions to households.
+
+## Households by size category in each MGRA
+MGRA household by size category. Calculated by applying census tract distributions to households. Adjusts size categories within MGRAs such that implied household population range (min-max) contains actual MGRA household population value.
+
+For example, a MGRA with 10 households of size one, 10 households of size two, ..., 10 households of size 7+, the minimum amount of household population would be 1x10 + 2x20 + ... + 7x10 = 280. The maximum amount of household population, assuming the 7+ category all average 11 people (see [issue 112](https://github.com/SANDAG/Estimates-Program/issues/112)), would be 1x10 + 2x20 + ... + 11x10 = 320. The actual amount of household population in this MGRA must be between these two values. If it is not, the households in size categories are adjusted until the condition is satisfied.
+
