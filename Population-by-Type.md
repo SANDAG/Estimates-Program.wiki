@@ -1,28 +1,48 @@
 # Inputs
 
-| Input                                      | Module Source          | Usage                                                              |
-|--------------------------------------------|------------------------|--------------------------------------------------------------------| 
-| MGRA cross-reference (`[inputs].[mgra]`)   | Startup                | Used to merge MGRA level values with tract rates and city controls |
-| Point geometry group quarters by type      | External (LUDU)        | Generate counts of group quarters by type within each MGRA         |
-| City total group quarters controls         | External (DOF)         | Apply to group quarters to match total group quarters by city      |
-| Households in each MGRA (`[outputs].[hh]`) | Housing and Households | Used to generate household population                              |
-| Census tract average household size        | External (ACS)         | Apply to households to create household population                 |
-| City household population controls         | External (DOF)         | Adjust household population to match household population by city  |
+| Input                                      | Module Source          | Usage                                                               |
+|--------------------------------------------|------------------------|---------------------------------------------------------------------| 
+| MGRA cross-reference (`[inputs].[mgra]`)   | Startup                | Used to merge MGRA level values with tract rates and city controls  |
+| Special MGRAs (`[inputs].[special_mgras]`) | Startup                | Identifies "Group Quarters - Institutional Correctional Facilities" |
+| Point geometry group quarters by type      | External (LUDU)        | Generate counts of group quarters by type within each MGRA          |
+| City total group quarters controls         | External (DOF)         | Apply to group quarters to match total group quarters by city       |
+| Households in each MGRA (`[outputs].[hh]`) | Housing and Households | Used to generate household population                               |
+| Census tract average household size        | External (ACS)         | Apply to households to create household population                  |
+| City household population controls         | External (DOF)         | Adjust household population to match household population by city   |
 
-# Outputs 
+## MGRA cross-reference (`[inputs].[mgra]`)
+See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup)
 
-## Tract level average household size 
+## Special MGRAs (`[inputs].[special_mgras]`)
+See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup)
 
-Average household size is derived from two ACS tables, [B25032 | TENURE BY UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25032?q=B25032), and [B09019 | HOUSEHOLD TYPE (INCLUDING LIVING ALONE) BY RELATIONSHIP](https://data.census.gov/table/ACSDT5Y2020.B09019?q=B09019). From the first table, we get ACS households. From the second table, we get ACS household population. Simply dividing the two gets us tract level household size
+## Point geometry group quarters by type
+MGRA group quarters by type is aggregated from SANDAG's point geometry group quarters dataset to the MGRA level. To ensure that group quarters by type is assigned to the correct MGRA, a spatial join is used to match the group quarters point geometries to MGRA polygons. The special MGRAs table (`[inputs].[special_mgras]`) is used to identify instances of "Group Quarters - Other" that should be mapped to "Group Quarters - Institutional Correctional Facilities".
+
+## City total group quarters controls
+
+City level total group quarters controls are directly pulled from the [California Department of Finance (DOF) Estimates](https://dof.ca.gov/forecasting/demographics/estimates/). For years 2010-2019, data is pulled from the most recent E-8 product at the time. For years 2020+, data is pulled from the most recent E-5 product at the time.
+
+## Households in each MGRA (`[outputs].[hh]`)
+See [Housing and Households](https://github.com/SANDAG/Estimates-Program/wiki/Housing-and-Households).
+
+## Census tract average household size
+
+Average household size is derived from two ACS tables, [B25032 | TENURE BY UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25032?q=B25032), and [B09019 | HOUSEHOLD TYPE (INCLUDING LIVING ALONE) BY RELATIONSHIP](https://data.census.gov/table/ACSDT5Y2020.B09019?q=B09019). 
+the first table provides households. The seconds table provides household population. Dividing the two provides census tract average household size.
 
 ```math
 \forall t \in \text{San Diego Tracts}; \text{Household Size}_t = \frac{\text{Household Population}_t}{\text{Households}_t}
 ```
 
-To avoid any divide by zero errors, we set the household size to `NULL` if the households is also zero. But here we actually run into a point of conflict between ACS and SANDAG. For some tracts, the ACS thinks there are no housing structures, therefore there are no households, and therefore household size is `NULL`. But SANDAG thinks there are housing structures and therefore households, so we need the household size. Generally speaking, we trust our housing counts more than the ACS counts, so we still need to find some household size for these tracts. For simplicity, we just use the regional household size.
+To avoid divide by zero errors, the average household size is set to NULL if households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a NULL average household size while SANDAG's LUDU contains housing units. In this situation, the regional average household size is used.
 
 ```math
 \text{Regional Household Size} = \frac{\sum \text{Household Population}}{\sum \text{Households}}
 ```
+
+## City household population controls
+
+City level household population controls are directly pulled from the [California Department of Finance (DOF) Estimates](https://dof.ca.gov/forecasting/demographics/estimates/). For years 2010-2019, data is pulled from the most recent E-8 product at the time. For years 2020+, data is pulled from the most recent E-5 product at the time.
 
 # Description
