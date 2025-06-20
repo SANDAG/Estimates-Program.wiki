@@ -9,32 +9,28 @@
 
 ## Point geometry housing stock by land use
 
-MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit (LUDU) dataset to the MGRA level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year. Land use code definitions are maintained by SANDAG's Geographic Information Systems team with the most recent definitions [available here](https://www.sandag.org/regional-plan/sustainable-growth-and-development/land-use).
+MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit (LUDU) dataset to the MGRA level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year. Land use code definitions are maintained by SANDAG's Geographic Information Systems (GIS) team with the most recent definitions [available here](https://www.sandag.org/regional-plan/sustainable-growth-and-development/land-use).
 
-| Land Use Code (inclusive) | Land Use Description                           | Structure Type                |
-|---------------------------|------------------------------------------------|-------------------------------|
-| 1000 to 1119              | Spaced and detached single family residential  | Single Family - Detached      |
-| 1120 to 1199              | Single family multiple-units                   | Single Family - Multiple Unit |
-| 1300                      | Mobile homes                                   | Mobile Home                   |
-| 1400 to 1499              | Group quarters                                 | Multi-Family                  |
-| 1500 to 1599              | Hotel                                          | Multi-Family                  |
-| 2000 to 2199              | Heavy and light industry                       | Single Family - Multiple Unit |
-| 2201 to 2399              | Extractive industry and junkyard/dump/landfill | Single Family - Detached      |
-| 4100 to 4199              | Airports and other transportation              | Single Family - Detached      |
-| 5000 to 6099              | Commercial and Office                          | Single Family - Multiple Unit |
-| 6100 to 6199              | Public Services                                | Single Family - Detached      |
-| 6500 to 6599              | Hospitals and other health care                | Single Family - Multiple Unit |
-| 6700 to 6799              | Military                                       | Single Family - Detached      |
-| 6800 to 6899              | Universities and other schools                 | Single Family - Multiple Unit |
-| 7200 to 7299              | Commercial recreation                          | Single Family - Detached      |
-| 7600 to 7699              | Parks and other open space                     | Single Family - Detached      |
-| 8000 to 8099              | Agriculture                                    | Single Family - Detached      |
-| 9100 to 9299              | Vacant and water                               | ???                           |
-| 9300                      | Indian reservation                             | ???                           |
-| 9400                      | Public/semi-public                             | ???                           |
-| 9500 to 9599              | Under construction                             | ???                           |
-| 9600                      | Specific plan area                             | ???                           |
-| 9700 to 9799              | Mixed use                                      | Multi-Family                  |
+| Land Use Code (inclusive) | Land Use Description                                            | Structure Type                |
+|---------------------------|-----------------------------------------------------------------|-------------------------------|
+| 1000 to 1119              | Spaced Rural Residential and Single Family Residential Detached | Single Family - Detached      |
+| 1120 to 1199              | Single Family Attached and Residential Without Units            | Single Family - Multiple Unit |
+| 1200 to 1299              | Multifamily Residential                                         | Multifamily                   |
+| 1300                      | Mobile Home                                                     | Mobile Home                   |
+| 1401 to 1409              | Group Quarters                                                  | Multifamily                   |
+| 1501 to 1503              | Hotel/Motel/Resort                                              | Multifamily                   |
+| 2000 to 2105              | Heavy Industry and Light Industry                               | Single Family - Multiple Unit |
+| 2201 to 2301              | Extractive Industry and Junkyards/Dumps/Landfills               | Single Family - Detached      |
+| 4101 to 4120              | Airports and Other Transportation                               | Single Family - Detached      |
+| 5000 to 6003              | Commercial and Office                                           | Single Family - Multiple Unit |
+| 6100 to 6109              | Public Services                                                 | Single Family - Detached      |
+| 6501 to 6509              | Hospitals                                                       | Single Family - Multiple Unit |
+| 6701 to 6703              | Military                                                        | Single Family - Detached      |
+| 6805 to 6809              | Schools                                                         | Single Family - Multiple Unit |
+| 7200 to 7211              | Commercial Recreation                                           | Single Family - Detached      |
+| 7601 to 7609              | Parks                                                           | Single Family - Detached      |
+| 8000 to 8003              | Agriculture                                                     | Single Family - Detached      |
+| 9700 to 9709              | Mixed use                                                       | Multifamily                   |
 
 ## Census tract occupancy rates by structure type
 
