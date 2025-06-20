@@ -9,7 +9,7 @@
 
 ## Point geometry housing stock by land use
 
-MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit (LUDU) dataset to the MGRA level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year.
+MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit (LUDU) dataset to the MGRA level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year. Land use code definitions are maintained by SANDAG's Geographic Information Systems team with the most recent definitions [available here](https://www.sandag.org/regional-plan/sustainable-growth-and-development/land-use).
 
 | Land Use Code (inclusive) | Land Use Description                           | Structure Type                |
 |---------------------------|------------------------------------------------|-------------------------------|
