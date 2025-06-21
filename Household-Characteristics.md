@@ -2,7 +2,7 @@
 
 | Input                                                 | Module Source          | Usage                                                             |
 |-------------------------------------------------------|------------------------|-------------------------------------------------------------------| 
-| MGRA cross-reference (`[inputs].[mgra]`)              | Startup                | Used to merge MGRA level values with tract rates                  |
+| MGRA cross-reference (`[inputs].[mgra]`)              | Startup                | Used to merge MGRA level values with census tract rates                  |
 | Households in each MGRA (`[outputs].[hh]`)            | Housing and Households | Used to generate household characteristics                        |
 | Household population in each MGRA (`[outputs].[hhp]`) | Housing and Households | Used to balance household size implied household population       |
 | Census tract household income distribution            | External (ACS)         | Apply to households to create household population                |
