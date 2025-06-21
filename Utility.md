@@ -19,7 +19,13 @@ Do note, in order to maintain deterministic outputs, this function uses order of
 
 ## Two-dimensional rounding/integerization (`integerize_2d`)
 
-TOOD: For Gregor to fill out
+The input to this function is any two-dimensional array of data, a one-dimensional list of row controls, a one-dimensional list of column controls, an optional "condition" parameter, and an optional list of integer "nearest_neighbors" to use for the "Nearest Neighbor" allocation strategy.
+
+After some basic input data validation, column data is rounded preserving column control totals using the `integerize_1d` function, then rounding error is corrected for to match the row controls.
+
+Preserving column control totals while correcting rounding error for row controls is done using an integer reallocation process. Rows with + deviations have their smallest non-zero column adjusted downwards in increments of -1. Rows with - deviation have their largest non-zero column that was adjusted downwards for rows with + deviation adjusted upwards in increments of +1. This is repeated until all rows are either equal to or less than their row control total, depending on the "condition" parameter.
+
+For rows with - deviation, is not always possible to find non-zero columns that were adjusted downward for rows with + deviation. Subsequently, the non-zero requirement is relaxed first to a "Nearest Neighbors" strategy. Under this strategy, zero-valued columns with non-zero columns in a "neighborhood" around them are eligible for upwards adjustment. Multiple values for the "neighborhood" are explored as each fail, provided by the "nearest_neighbors" input parameter. If all 'neighborhood' values fail, the non-zero requirement is completely abandoned and all columns that were adjusted downward for rows with + deviation are allowed. As the "Nearest Neighbors" strategy looks in a neighborhood of nearby columns, column ordering in the array is a critical component to the strategy.
 
 ## Dealing with un-released ACS 5-year Detailed Tables (`read_sql_query_acs`)
 
