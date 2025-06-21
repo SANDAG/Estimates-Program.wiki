@@ -39,7 +39,7 @@ The households by size distribution is derived from ACS table [B11016 | HOUSEHOL
 \forall t \in \text{San Diego Tracts}, \forall hhs \in \text{Household Size Category}; \text{Distribution}_{t,hhs} = \frac{\text{Households in Size Category}_{t,hhs}}{\text{Households}_t}
 ```
 
-To avoid divide by zero errors, the households by size distribution is set to `NULL` if the households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a `NULL` household by size distribution while SANDAG's LUDU contains housing units. In this situation, the regional households by size distribution is used.
+To avoid divide by zero errors, the households by size distribution is set to `NULL` if the households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a `NULL` households by size distribution while SANDAG's LUDU contains housing units. In this situation, the regional households by size distribution is used.
 
 ```math
 \forall hhs \in \text{Household Size Category}; \text{Regional Household Size Distribution}_{hhs} = \frac{\sum \text{Households in Size Category}_{hhs}}{\sum \text{Households}}
