@@ -27,3 +27,19 @@ See [Housing and Households](https://github.com/SANDAG/Estimates-Program/wiki/Ho
 
 ## Population by housing type in each MGRA (`[outputs].[gq]` and `[outputs].[hhp]`)
 See [Population by Type](https://github.com/SANDAG/Estimates-Program/wiki/Population-by-Type).
+
+# Outputs
+## Population by Age/Sex/Ethnicity by Housing Type (`[outputs].[ase]`)
+
+Each row of this table contains the following information:
+
+| Column             | Description                                                      |
+|--------------------|------------------------------------------------------------------|
+| `[run_id]`         | Estimates run identifier                                         |
+| `[year]`           | Year within estimates run                                        |
+| `[mgra]`           | The Master Geographic Reference Area (MGRA)                      |
+| `[pop_type]`       | Housing type                                                     |
+| `[age_group]`      | Age group                                                        |
+| `[sex]`            | Sex                                                              |
+| `[ethnicity]`      | Ethnicity                                                        |
+| `[value]`          | Number of persons                                                |
