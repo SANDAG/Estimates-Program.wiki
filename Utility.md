@@ -23,7 +23,7 @@ TOOD: For Gregor to fill out
 
 ## Dealing with un-released ACS 5-year Detailed Tables (`read_sql_query_acs`)
 
-This function is a wrapper for `pd.read_sql_query` with an extension built on that can handle a request for ACS data which is currently not released. Essentially, all SQL scripts dealing with ACS data have an `IF/ELSE` statement at the top which checks for the existence of data. If the data for the specified table/year could not be found, then an error message is returned. This function detects the presence of the error message and re-runs the query using the previous year instead. 
+This function is a wrapper for `pd.read_sql_query` with an extension built in that handles requests for ACS 5-year Detailed Tables data that are currently not released. Essentially, all SQL scripts dealing with ACS data have an `IF/ELSE` statement at the top which checks for the existence of data. If the data for the specified table/year could not be found, then an error message is returned. This function detects the presence of the error message and re-runs the query using the previous year instead. 
 
 ### A Note on ACS 5-year Detailed Tables
 
