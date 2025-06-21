@@ -1,5 +1,5 @@
 # Inputs
-The population by age/sex/ethnicity by housing type module is the most complex module in SANDAG's Estimates Program. As such, it is broken down into three separate components, the first two feeding into the final calculation. The first two components are briefly mentioned on this page, with their sub-pages linked.
+The population by age/sex/ethnicity by housing type module is the most complex module in SANDAG's Estimates Program. As such, it is broken down into three separate components, the first two feeding into the final calculation. The first two components are briefly mentioned on this page, with their sub-pages linked in this section.
 
 | Input                                      | Module Source          | Usage                                                               |
 |--------------------------------------------|------------------------|---------------------------------------------------------------------| 
