@@ -4,7 +4,7 @@ The population by age/sex/ethnicity by housing type module is the most complex m
 | Input                                      | Module Source          | Usage                                                               |
 |--------------------------------------------|------------------------|---------------------------------------------------------------------| 
 | [Regional age/sex/ethnicity controls by housing type](https://github.com/SANDAG/Estimates-Program/wiki/Regional-age-sex-ethnicity-controls-by-housing-type) | Population by Age/Sex/Ethnicity | Regional controls used in IPF process to generate MGRA level population by age/sex/ethnicity by housing type |
-| Census tract age/sex/ethnicity seed data | Population by Age/Sex/Ethnicity | Census tract age/sex/ethnicity distributions used as seed data in IPF process to generate MGRA level population by age/sex/ethnicity by housing type |
+| [Census tract age/sex/ethnicity seed data](https://github.com/SANDAG/Estimates-Program/wiki/Census-tract-age-sex-ethnicity-seed-data) | Population by Age/Sex/Ethnicity | Census tract age/sex/ethnicity distributions used as seed data in IPF process to generate MGRA level population by age/sex/ethnicity by housing type |
 | MGRA cross-reference (`[inputs].[mgra]`)   | Startup                | Used to merge MGRA level values with census tract seed data |
 | Special MGRAs (`[inputs].[special_mgras]`) | Startup                | Used to restrict age/sex categories in identified housing types |
 | Households in each MGRA (`[outputs].[hh]`) | Housing and Households | Used to balance the number of householders (age 15+) in each MGRA |
