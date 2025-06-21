@@ -15,3 +15,15 @@ See the sub-page [Regional age/sex/ethnicity controls by housing type](https://g
 
 ## Census tract age/sex/ethnicity seed data
 See the sub-page [Census tract age/sex/ethnicity seed data](https://github.com/SANDAG/Estimates-Program/wiki/Census-tract-age-sex-ethnicity-seed-data).
+
+## MGRA cross-reference (`[inputs].[mgra]`)
+See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
+
+## Special MGRAs (`[inputs].[special_mgras]`)
+See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
+
+## Households in each MGRA (`[outputs].[hh]`)
+See [Housing and Households](https://github.com/SANDAG/Estimates-Program/wiki/Housing-and-Households).
+
+## Population by housing type in each MGRA (`[outputs].[gq]` and `[outputs].[hhp]`)
+See [Population by Type](https://github.com/SANDAG/Estimates-Program/wiki/Population-by-Type).
