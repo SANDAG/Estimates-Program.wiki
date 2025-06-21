@@ -26,11 +26,3 @@ In graph form, the web of dependencies is as follows:
 ![Module IO](https://github.com/user-attachments/assets/42076867-fc00-469a-848c-98cd25cf7f42)
 
 Additionally, shared functionalities across modules are stored in the [Utility](https://github.com/SANDAG/Estimates-Program/wiki/Utility) module. This module contains software configurations specified in the `config.yml`, helper functions for rounding and integerization, as well as a handler allowing the program to use earlier American Community Survey (ACS) 5-year releases if the current year release is unavailable.
-
-### A Note on ACS 5-year Detailed Tables
-
-The Estimates Program uses a large number of ACS 5-year Detailed Tables, typically by combining two or more tables together in order to get the distribution of some variable within a census tract. For example, to compute the distribution of households by household income for a census tract, the households by household income table is combined with the total households table. This provides highly granular and specific data for each estimate year of the Estimates Program.
-
-The year of the estimate determines the ACS 5-year release to use. An estimate made for 2020 will use the 2016-2020 ACS 5-year, an estimate made for 2021 will use the 2017-2021 ACS 5-year, and so on and so forth. SANDAG's Estimates Program and the Census Bureau have different release schedules. SANDAG typically releases estimates data at a roughly six-month time lag from year end, while the Census Bureau typically releases ACS 5-year Detailed Tables at a roughly one-year time lag from year end ([see the ACS data release schedule](https://www.census.gov/programs-surveys/acs/news/data-releases.html)).
-
-For example, in the summer of 2025, SANDAG aims to release estimates years up to 2024, but the Census Bureau plans to release the ACS 5-year 2020-2024 Detailed Tables in December of 2025. With no alternative data source, SANDAG's Estimates Program reverts to using the ACS 5-year 2019-2023 release for estimate year 2024.
