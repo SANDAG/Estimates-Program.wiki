@@ -43,7 +43,7 @@ Occupancy rates are derived from two ACS tables, [B25024 | UNITS IN STRUCTURE](h
 \forall t \in \text{San Diego Tracts}, \forall st \in \text{Structure Types}; \text{Occupancy Rate}_{t,st} = \frac{\text{Households}_{t,st}}{\text{Housing Structures}_{t,st}}
 ```
 
-To avoid divide by zero errors, the occupancy rate is set to `NULL` if housing structures are zero within a census tract and structure type. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract and structure type, the ACS may have no housing units and a `NULL` occupancy rate while SANDAG's LUDU contains housing units. In this situation, the regional occupancy rate by structure is used.
+To avoid divide by zero errors, the occupancy rate is set to `NULL` if housing structures are zero within a census tract and structure type. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract and structure type, the ACS may have no housing units and a `NULL` occupancy rate while SANDAG's LUDU contains housing units. In this situation, the regional occupancy rate by structure type is used.
 
 ```math
 \forall st \in \text{Structure Types}; \text{Regional Occupancy Rate}_{st} = \frac{\sum \text{Households}_{st}}{\sum \text{Housing Structures}_{st}}
