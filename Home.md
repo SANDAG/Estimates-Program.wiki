@@ -8,9 +8,9 @@ Find SANDAG’s estimates products on the [Open Data Portal](https://opendata.sa
 
 # Modules
 
-SANDAG's Estimates Program consists of multiple self-contained modules. Each module acts as a black box, with clearly defined inputs/outputs and a deterministic pathway between them. This makes debugging easier and outputs consistent. The modular structure allows users to easily run specific parts of the program in order to generate specific data. Instructions for running the entirety or only part of the Estimates Program can be found in the `README.md` in the "Code" section of this repository.
+SANDAG's Estimates Program consists of multiple self-contained modules. Each module has clearly defined inputs/outputs and a deterministic pathway between them. This makes debugging easier and outputs consistent. The modular structure allows users to run specific parts of the program in order to generate specific data. Instructions for running the entirety or only part of the Estimates Program can be found in the `README.md` in the "Code" section of this repository.
 
-The following table contains a high-level overview of each module, including the inputs, outputs, and a quick description. For a more in depth description, including the actual algorithms used, follow the links to module specific pages under the `Module` column. Be aware that inputs to individual modules can be dependent on and created by previous Modules, such as "Households in each MGRA" in the "Population by Type" module. 
+The following table contains a high-level overview of each module, including the inputs, outputs, and a quick description. For a more in-depth descriptions, including the actual algorithms used, follow the links to module specific pages under the `Module` column. Be aware that inputs to individual modules can be dependent on and created by previous Modules, such as "Households in each MGRA" in the "Population by Type" module. 
 
 | Module                                                                                                              | Input(s)                                                                                      | Output(s)                                             | Description                                                                                                                                          | 
 |---------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|-------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -25,7 +25,7 @@ In graph form, the web of dependencies is as follows:
 
 ![Module IO](https://github.com/user-attachments/assets/42076867-fc00-469a-848c-98cd25cf7f42)
 
-Additionally, shared functionalities across modules are stored in the [Utility](https://github.com/SANDAG/Estimates-Program/wiki/Utility) module. This module solely contains software configurations specified in the `config.yml`, helper functions for rounding and integerization, as well as a handler allowing the program to use earlier American Community Survey (ACS) 5-year releases if the current year release is unavailable.
+Additionally, shared functionalities across modules are stored in the [Utility](https://github.com/SANDAG/Estimates-Program/wiki/Utility) module. This module contains software configurations specified in the `config.yml`, helper functions for rounding and integerization, as well as a handler allowing the program to use earlier American Community Survey (ACS) 5-year releases if the current year release is unavailable.
 
 ### A Note on ACS 5-year Detailed Tables
 
