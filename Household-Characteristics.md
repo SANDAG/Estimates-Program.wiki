@@ -5,8 +5,8 @@
 | MGRA cross-reference (`[inputs].[mgra]`)              | Startup                | Used to merge MGRA level values with census tract rates           |
 | Households in each MGRA (`[outputs].[hh]`)            | Housing and Households | Used to generate household characteristics                        |
 | Household population in each MGRA (`[outputs].[hhp]`) | Housing and Households | Used to balance household size implied household population       |
-| Census tract household income distribution            | External (ACS)         | Apply to households to create household population                |
-| Census tract households by size distribution          | External (ACS)         | Adjust household population to match household population by city |
+| Census tract household income distribution            | External (ACS)         | Apply to households to create households by income categories     |
+| Census tract households by size distribution          | External (ACS)         | Apply to households to create households by size categories       |
 
 ## MGRA cross-reference (`[inputs].[mgra]`)
 See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
