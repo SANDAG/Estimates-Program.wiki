@@ -2,7 +2,7 @@
 
 | Input                                                   | Module Source          | Usage                                                             |
 |---------------------------------------------------------|------------------------|-------------------------------------------------------------------| 
-| Regional population by housing type (`[outputs].[gq]` and `[outputs].[hhp]`) | Population by Type | Used to calculate household population age/sex/ethnicity as remainder. |
+| Regional population by housing type (`[outputs].[gq]` and `[outputs].[hhp]`) | Population by Type | Used to calculate group quarters age/sex/ethnicity by type and the household population age/sex/ethnicity as remainder. |
 | Regional age/sex/ethnicity distributions for group quarters by type | External (ACS) | Applied to group quarters population by type to get group quarters age/sex/ethnicity by type |
 | Regional age/sex/ethnicity controls for total population | External (DOF) | Used to calculate household population age/sex/ethnicity as remainder. |
 
