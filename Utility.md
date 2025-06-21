@@ -21,6 +21,14 @@ Do note, in order to maintain deterministic outputs, this function uses order of
 
 TOOD: For Gregor to fill out
 
-## Dealing with non-released years of ACS data (`read_sql_query_acs`)
+## Dealing with un-released ACS 5-year Detailed Tables (`read_sql_query_acs`)
 
-This function is more or less an exact copy of `pd.read_sql_query` with an extension built on that can handle a request for ACS data which is currently not released. Essentially, all SQL scripts which deal with ACS data have an `IF/ELSE` statement at the top which checks for the existence of data. If the data for the specified table/year could not be found, as ACS releases data on a 1-2 year lag, then an error message is returned. This function detects the presence of the error message and re-runs the query using the previous year instead. 
+This function is a wrapper for `pd.read_sql_query` with an extension built on that can handle a request for ACS data which is currently not released. Essentially, all SQL scripts dealing with ACS data have an `IF/ELSE` statement at the top which checks for the existence of data. If the data for the specified table/year could not be found, then an error message is returned. This function detects the presence of the error message and re-runs the query using the previous year instead. 
+
+### A Note on ACS 5-year Detailed Tables
+
+The Estimates Program uses a large number of ACS 5-year Detailed Tables, typically by combining two or more tables together in order to get the distribution of some variable within a census tract. For example, to compute the distribution of households by household income for a census tract, the households by household income table is combined with the total households table. This provides highly granular and specific data for each estimate year of the Estimates Program.
+
+The year of the estimate determines the ACS 5-year release to use. An estimate made for 2020 will use the 2016-2020 ACS 5-year, an estimate made for 2021 will use the 2017-2021 ACS 5-year, and so on and so forth. SANDAG's Estimates Program and the Census Bureau have different release schedules. SANDAG typically releases estimates data at a roughly six-month time lag from year end, while the Census Bureau typically releases ACS 5-year Detailed Tables at a roughly one-year time lag from year end ([see the ACS data release schedule](https://www.census.gov/programs-surveys/acs/news/data-releases.html)).
+
+For example, in the summer of 2025, SANDAG aims to release estimates years up to 2024, but the Census Bureau plans to release the ACS 5-year 2020-2024 Detailed Tables in December of 2025. With no alternative data source, SANDAG's Estimates Program reverts to using the ACS 5-year 2019-2023 release for estimate year 2024.
