@@ -24,4 +24,4 @@ The [B01001 | SEX BY AGE](https://data.census.gov/table/ACSDT5Y2020.B01001?q=B01
 The [B03002 | SEX BY AGE](https://data.census.gov/table/ACSDT5Y2020.B03002?q=B03002) 5-year ACS table provides census tract population by ethnicity. This table includes Hispanic/Non-Hispanic designations within each race.
 
 # Outputs
-This process has no direct outputs. Census tract seed data by age/sex/ethnicity is generated using an iterative proportional fitting process and fed directly to the next step in the process of generating population by age/sex/ethnicity by housing type in each MGRA.
+This process has no direct outputs. Census tract seed data by age/sex/ethnicity is generated using an IPF process and fed directly to the next step in the process of generating population by age/sex/ethnicity by housing type in each MGRA.
