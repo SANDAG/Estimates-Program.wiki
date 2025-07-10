@@ -28,7 +28,7 @@ MGRA housing stock by structure type is aggregated from SANDAG's point geometry 
 | 5000 to 6003              | Commercial and Office                                           | Single Family - Multiple Unit |
 | 6100 to 6109              | Public Services                                                 | Single Family - Detached      |
 | 6501 to 6509              | Hospitals                                                       | Single Family - Multiple Unit |
-| 6701 to 6703              | Military                                                        | Single Family - Detached      |
+| 6701 to 6703              | Military Use                                                    | Single Family - Detached      |
 | 6805 to 6809              | Schools                                                         | Single Family - Multiple Unit |
 | 7200 to 7211              | Commercial Recreation                                           | Single Family - Detached      |
 | 7601 to 7609              | Parks                                                           | Single Family - Detached      |
