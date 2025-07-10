@@ -19,13 +19,13 @@ See [Housing and Households](https://github.com/SANDAG/Estimates-Program/wiki/Ho
 
 ## Census tract household income distribution
 
-The household income distribution is derived from ACS table [B19001 | HOUSEHOLD INCOME IN THE PAST 12 MONTHS](https://data.census.gov/table/ACSDT5Y2020.B19001?q=B19001). The table provides households by household income. Dividing each category by total households provides census tract household income distributions. The year of the ACS table provides the inflation-adjusted dollars year.
+The household income distribution is derived from American Community Survey (ACS) table [B19001 | HOUSEHOLD INCOME IN THE PAST 12 MONTHS](https://data.census.gov/table/ACSDT5Y2020.B19001?q=B19001). The table provides households by household income. Dividing each category by total households provides census tract household income distributions. The year of the ACS table provides the inflation-adjusted dollars year.
 
 ```math
 \forall t \in \text{San Diego Tracts}, \forall hhi \in \text{Household Income Category}; \text{Distribution}_{t,hhi} = \frac{\text{Households in Income Category}_{t,hhi}}{\text{Households}_t}
 ```
 
-To avoid divide by zero errors, the household income distribution is set to `NULL` if the households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a `NULL` household income distribution while SANDAG's LUDU contains housing units. In this situation, the regional household income distribution is used.
+To avoid division by zero errors, the household income distribution is set to `NULL` if the households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's Land Use and Dwelling Unit Inventory (LUDU). Within a census tract, the ACS may have no housing units, no households, and a `NULL` household income distribution while SANDAG's LUDU contains housing units. In this situation, the regional household income distribution is used.
 
 ```math
 \forall hhi \in \text{Household Income Category}; \text{Regional Household Income Distribution}_{hhi} = \frac{\sum \text{Households in Income Category}_{hhi}}{\sum \text{Households}}
@@ -39,7 +39,7 @@ The households by size distribution is derived from ACS table [B11016 | HOUSEHOL
 \forall t \in \text{San Diego Tracts}, \forall hhs \in \text{Household Size Category}; \text{Distribution}_{t,hhs} = \frac{\text{Households in Size Category}_{t,hhs}}{\text{Households}_t}
 ```
 
-To avoid divide by zero errors, the households by size distribution is set to `NULL` if the households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a `NULL` households by size distribution while SANDAG's LUDU contains housing units. In this situation, the regional households by size distribution is used.
+To avoid division by zero errors, the households by size distribution is set to `NULL` if the households are zero within a census tract. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract, the ACS may have no housing units, no households, and a `NULL` households by size distribution while SANDAG's LUDU contains housing units. In this situation, the regional households by size distribution is used.
 
 ```math
 \forall hhs \in \text{Household Size Category}; \text{Regional Household Size Distribution}_{hhs} = \frac{\sum \text{Households in Size Category}_{hhs}}{\sum \text{Households}}
