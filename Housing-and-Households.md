@@ -12,7 +12,7 @@ See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
 
 ## Point geometry housing stock by land use
 
-MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit (LUDU) dataset to the MGRA level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year. Land use code definitions are maintained by SANDAG's Geographic Information Systems (GIS) team with the most recent definitions [available here](https://www.sandag.org/regional-plan/sustainable-growth-and-development/land-use).
+MGRA housing stock by structure type is aggregated from SANDAG's point geometry Land Use and Dwelling Unit Inventory (LUDU) dataset to the MGRA-level. To ensure that housing stock is assigned to the correct MGRA, a spatial join is used to match LUDU point geometries to MGRA polygons. As LUDU contains land use codes instead of structure types, a mapping between the two is used and shown below. Note that just because a land use is listed does not imply there are housing units for that land use in a given year. Land use code definitions are maintained by SANDAG's Geographic Information Systems (GIS) team with the most recent definitions [available here](https://www.sandag.org/regional-plan/sustainable-growth-and-development/land-use).
 
 | Land Use Code (inclusive) | Land Use Description                                            | Structure Type                |
 |---------------------------|-----------------------------------------------------------------|-------------------------------|
@@ -37,13 +37,13 @@ MGRA housing stock by structure type is aggregated from SANDAG's point geometry 
 
 ## Census tract occupancy rates by structure type
 
-Occupancy rates are derived from two ACS tables, [B25024 | UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25024?q=B25024) and [B25032 | TENURE BY UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25032?q=B25032). The first table provides housing structures by structure type. The second table provides households by structure type. Dividing the two provides census tract occupancy rates by structure type.
+Occupancy rates are derived from two American Community Survey (ACS) tables, [B25024 | UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25024?q=B25024) and [B25032 | TENURE BY UNITS IN STRUCTURE](https://data.census.gov/table/ACSDT5Y2020.B25032?q=B25032). The first table provides housing structures by structure type. The second table provides households by structure type. Dividing the two provides census tract occupancy rates by structure type.
 
 ```math
 \forall t \in \text{San Diego Tracts}, \forall st \in \text{Structure Types}; \text{Occupancy Rate}_{t,st} = \frac{\text{Households}_{t,st}}{\text{Housing Structures}_{t,st}}
 ```
 
-To avoid divide by zero errors, the occupancy rate is set to `NULL` if housing structures are zero within a census tract and structure type. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract and structure type, the ACS may have no housing units and a `NULL` occupancy rate while SANDAG's LUDU contains housing units. In this situation, the regional occupancy rate by structure type is used.
+To avoid division by zero errors, the occupancy rate is set to `NULL` if housing structures are zero within a census tract and structure type. This can lead to conflict between ACS data and SANDAG's LUDU. Within a census tract and structure type, the ACS may have no housing units and a `NULL` occupancy rate while SANDAG's LUDU contains housing units. In this situation, the regional occupancy rate by structure type is used.
 
 ```math
 \forall st \in \text{Structure Types}; \text{Regional Occupancy Rate}_{st} = \frac{\sum \text{Households}_{st}}{\sum \text{Housing Structures}_{st}}
