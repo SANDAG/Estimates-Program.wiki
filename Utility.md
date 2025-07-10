@@ -1,4 +1,4 @@
-This module contains shared functionality between all other modules, which consists of two different rounding/integerization functions and a helper function for dealing with un-released years of ACS data.
+This module contains shared functionality between all other modules, which consists of two different rounding/integerization functions and a helper function for dealing with un-released years of 5-year American Community Survey (ACS) datasets.
 
 ## One-dimensional rounding/integerization (`integerize_1d`)
 
