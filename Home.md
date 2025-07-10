@@ -23,6 +23,6 @@ The following table contains a high-level overview of each module, including the
 
 In graph form, the web of dependencies is as follows:
 
-![Module IO](https://github.com/user-attachments/assets/42076867-fc00-469a-848c-98cd25cf7f42)
+![Module IO](https://github.com/user-attachments/assets/a0d6d41a-23b3-4c81-a0ae-2d7324258a96)
 
 Additionally, shared functionalities across modules are stored in the [Utility](https://github.com/SANDAG/Estimates-Program/wiki/Utility) module. This module contains software configurations specified in the `config.yml`, helper functions for rounding and integerization, as well as a handler allowing the program to use earlier ACS 5-year releases if the current year release is unavailable.
