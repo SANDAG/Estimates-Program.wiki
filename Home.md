@@ -4,7 +4,7 @@ SANDAG has produced annual population and housing estimates since 1974. These es
 
 As new input data used to calculate the estimates—such as new releases from the Census Bureau, SANDAG’s Land Use and Dwelling Unit Inventory (LUDU), or the California Department of Finance (DOF)—are made available each year, we provide new editions of our estimates. It is a best practices to use the most recent release available.
 
-Estimates are created for Master Geographic Reference Areas (MGRAs), SANDAG's atomic unit of geography, with results available at larger more aggregate geographies, where data is more accurate and reliable. Find SANDAG’s estimates products on the [Open Data Portal](https://opendata.sandag.org/stories/s/g7b3-cqbq).
+Estimates are created for Master Geographic Reference Areas (MGRAs), SANDAG's atomic unit of geography, with results available at larger and more aggregate geographies, where data is more accurate and reliable. Find SANDAG’s estimates products on the [Open Data Portal](https://opendata.sandag.org/stories/s/g7b3-cqbq).
 
 # Modules
 
