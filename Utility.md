@@ -15,14 +15,14 @@ There are four different methodologies used in `integerize_1d()`. Each methodolo
 
 ### 5. Correct rounding error
 
-Compute the amount of rounding error (aka 'e') by subtracting the sum of the post-rounding values and the control value. The following facts always hold true for `e`:
+Compute the amount of rounding error (aka `e`) by subtracting the sum of the post-rounding values and the control value. The following facts always hold true for `e`:
 * `e` is a non-negative integer. TODO
 * `e` is less than or equal to the number of non-zero data points in the post-rounding data. TODO
 
 Now, we can use one of the four methodologies to choose which data points to decrease by one:
-1. 'largest': Choose the 'e' largest data points and decrease them by one
-2. 'smallest': Choose the 'e' smallest non-zero data points and decrease them by one
-3. 'largest_difference': Compute the difference between pre and post-rounding values. Choose the 'e' data points which had the largest difference between pre and post-rounding values
+1. 'largest': Choose the `e` largest data points and decrease them by one
+2. 'smallest': Choose the `e` smallest non-zero data points and decrease them by one
+3. 'largest_difference': Compute the difference between pre and post-rounding values. Choose the `e` data points which had the largest difference between pre and post-rounding values
 4. 'weighted_random': The default methodology. Compute the difference between pre and post-rounding values. Using a seeded random generator, choose `e` data points without replacement while using the difference as weights
 
 In case of ties, all methodologies break ties by taking either the first occurrence (`smallest`) or the last occurrence (`largest` and `largest_difference`) . The `weighted_random` methodology will never have ties as it uses random sampling
