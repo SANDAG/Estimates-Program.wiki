@@ -4,6 +4,7 @@
 <details open>
     <summary>Modules</summary>
     <ul>
+        <li><a href="Utility">Utility</a></li>
         <li><a href="Startup">Startup</a></li>
         <li><a href="Housing-and-Households">Housing and Households</a></li>
         <li><a href="Population-by-Type">Population by Type</a></li>
@@ -16,5 +17,4 @@
         <li><a href="Staging">Staging</a></li>
     </ul>
 </details>
-<li><a href="Utility">Utility</a></li>
 
