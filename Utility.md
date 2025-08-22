@@ -2,28 +2,39 @@ This module contains shared functionality between all other modules, which consi
 
 ## One-dimensional rounding/integerization (`integerize_1d()`)
 
-The input to this function is any one-dimensional list of data, and an optional integer control value. The output to this function is one-dimensional data of the same shape, such that the following conditions all hold:
-* The sum of the output data exactly matches either (1) the sum of the input data assuming it was an integer value or (2) the optional control value
+### Input data
+
+The input to this function is any one-dimensional list of data, an optional integer control value, an optional methodology (default value `weighted_random`), and an optional random number generator (type: `numpy.random.Generator`, typically created by calling `numpy.random.default_rng(seed=42)`. Additionally, the following conditions must hold:
+* All numeric input data must be non-negative
+* If no optional integer control value is provided, then the one-dimensional list of data must exactly sum to a non-negative integer value
+* The optional methodology must be one of `largest`, `smallest`, `largest_difference`, or `weighted_random`
+* The optional random number generator is used if and only if the chosen methodology is `weighted_random`
+
+### Output data
+
+The output of this function is one-dimensional data of the same shape as the input list of data, such that the following conditions all hold:
+* The sum of the output data exactly matches either (1) the optional control value or (2) the sum of the input data assuming it was a non-negative integer value
 * All output data consists of only non-negative integer values
 * The output is deterministic with respect to the input data. In other words, assuming input data is not changed, the output data will always be exactly the same
 
-There are four different methodologies used in `integerize_1d()`. Each methodology uses the exact same workflow, but differ in the metric used to correct rounding error:
+### Algorithm
+
+There are four different methodologies, used in `integerize_1d()`. Each methodology uses the exact same workflow, but differ in the metric used to resolve rounding error:
 1. Validate input data. In other words, ensure that (1) valid rounding error methodology was chosen, (2) a seeded random generator was input, if necessary for the chosen rounding error methodology, and (3) all input data is of the correct type and contains no negative values
 2. Get the control value. If not input, then the control value is the sum of the original input data
 3. Control input data to the control value. The input data is simply scaled by a percent change in order to exactly equal the control. Note that data at this point is still decimal
 4. Round data upwards. In theory, rounding up helps to preserve the diversity of data by allowing tiny values to still remain present, as opposed to being rounded down to nothingness. 
+5. Resolve rounding error using one of the four methodologies (`largest`, `smallest`, `largest_difference`, or `weighted_random`)
 
-### 5. Correct rounding error
+For each methodology, start by computing the amount of rounding error (aka `e`) by subtracting the sum of the post-rounding values and the control value. The following facts always hold true for `e`:
+* `e` is a non-negative integer. Since we always round up, each data point can result in deviations in the range of `[0, 1)`. The sum of non-negative values is also non-negative. Additionally, since the pre and post-rounding data both sum to a non-negative integer, the sum of the difference must also be a non-negative integer
+* `e` is less than or equal to the number of non-zero data points in the post-rounding data. If a data point is zero, rounding up does nothing. Thus, if we consider the number of non-zero data points (`n`), each each non-zero data point can result in deviations in the range of `[0, 1)`, then the maximum deviation is in the range of `[0*n, 1*n)`. In other words, the maximum possible deviation of `n` is guaranteed to be less than `e`
 
-Compute the amount of rounding error (aka `e`) by subtracting the sum of the post-rounding values and the control value. The following facts always hold true for `e`:
-* `e` is a non-negative integer. TODO
-* `e` is less than or equal to the number of non-zero data points in the post-rounding data. TODO
-
-Now, we can use one of the four methodologies to choose which data points to decrease by one:
+Now with `e` in hand, we choose a set of data points to decrease by one in order to resolve rounding error. This is where the differing methodologies comes into play:
 1. 'largest': Choose the `e` largest data points and decrease them by one
 2. 'smallest': Choose the `e` smallest non-zero data points and decrease them by one
 3. 'largest_difference': Compute the difference between pre and post-rounding values. Choose the `e` data points which had the largest difference between pre and post-rounding values
-4. 'weighted_random': The default methodology. Compute the difference between pre and post-rounding values. Using a seeded random generator, choose `e` data points without replacement while using the difference as weights
+4. 'weighted_random': The default methodology. Compute the difference between pre and post-rounding values. Using a seeded random generator, choose `e` data points without replacement while using the difference as weights. Or in other words, the larger the difference between per and post-rounding values, the more likely the data point is to be chosen
 
 In case of ties, all methodologies break ties by taking either the first occurrence (`smallest`) or the last occurrence (`largest` and `largest_difference`) . The `weighted_random` methodology will never have ties as it uses random sampling
 
