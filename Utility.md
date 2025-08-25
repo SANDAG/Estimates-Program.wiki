@@ -40,7 +40,9 @@ In case of ties, all methodologies break ties by taking either the first occurre
 
 ### Why is `weighted_random` the default methodology?
 
-TODO
+`weighted_random` the default methodology simply because all other methodologies, i.e. `largest`, `smallest`, and `largest_difference` all suffer from the same ailment that causes widespread data shifts. Since these data shifts are easiest to discuss with respect to population by age/sex/ethnicity, I'll be using ASE language here. Just keep in mind that this effect always happens with `largest`, `smallest`, and `largest_difference`, not just with ASE.
+
+All of `largest`, `smallest`, and `largest_difference`
 
 ## Two-dimensional rounding/integerization (`integerize_2d()`)
 
