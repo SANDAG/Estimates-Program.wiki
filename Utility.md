@@ -40,9 +40,24 @@ In case of ties, all methodologies break ties by taking either the first occurre
 
 ### Why is `weighted_random` the default methodology?
 
-`weighted_random` the default methodology simply because all other methodologies, i.e. `largest`, `smallest`, and `largest_difference` all suffer from the same ailment that causes widespread data shifts. Since these data shifts are easiest to discuss with respect to population by age/sex/ethnicity, I'll be using ASE language here. Just keep in mind that this effect always happens with `largest`, `smallest`, and `largest_difference`, not just with ASE.
+`weighted_random` is the default methodology simply because all other methodologies, i.e. `largest`, `smallest`, and `largest_difference` all suffer from the same ailment that causes widespread data shifts. Specifically, these methodologies consistently choose the exact same categories to adjust, which causes extremely visible shifts once data has been aggregated. Since these data shifts are easiest to discuss with respect to population by age/sex/ethnicity, I'll be using ASE language here. Just keep in mind that this effect happens with all variables, not just with ASE.
 
-All of `largest`, `smallest`, and `largest_difference`
+ASE data is created by applying Census Tract level ASE distributions to MGRA population counts, after which the data is passed into the 1D integerizer. In ASE data, there are (`20` age groups x `2` sexes x `7` race/ethnicity categories =) `280` total categories, which further implies that each category has on average (`1` / `280` =) `.36%` of the population. When you consider further that the race/ethnicity category is highly skewed towards Hispanic and NH-White, the other race/ethnicity categories are even smaller. For example, for [Census Tract `169.02` in 2020](https://data.census.gov/table/ACSDT5Y2020.B03002?q=B03002&g=1400000US06073016902), which roughly corresponds to Barona, an area with higher than average NH-AIAN (American Indian and Alaska Native) population, the NH-AIAN race/ethnicity category has around `14%` of the population, which means each of the `80` age/sex categories have on average `.17%` of the population.
+
+Let's hypothetically use the `smallest` methodology. Let's assume an MGRA in Census Tract `169.02` has a population of `100` people. When the Census Tract rate is applied to the MGRA, naturally, the NH-AIAN always be among the smallest ASE categories. Thus, when the 1D integerizer chooses the smallest categories to adjust for rounding error, the NH-AIAN category will consistently be chosen. For this MGRA, it doesn't really matter since a `-1` is well within rounding error. But if Census Tract `169.02` has 50 MGRAs that all decide independently to decrease NH-AIAN, now this Census Tract has a `-50` change in NH-AIAN, which is a change that obviously shows up.
+
+If instead, we used the `largest_difference` methodology, a similar issue would occur. Because NH-AIAN is consistently the smallest ASE category across all Census Tracts, they will also consistently need to be rounded up the most, which means that they will consistently be decreased. If instead, we used the `largest` methodology, similar but opposite problem would occur. Now, instead of consistently choosing NH-AIAN categories, the 1D integerizer would now consistently choose Hispanic or NH-White, which means we would size large unexpected shifts in those categories instead of in NH-AIAN.
+
+Additionally, keep in mind that this ASE balancing is all a zero-sum game, that a negative change in NH-AIAN in some MGRAs must be reflected by the opposite change in other MGRAs. Then, the following table shows these changes:
+| Methodology | Primary Change | Secondary Change |
+| --- | --- | --- |
+| `smallest` | The smallest categories (typically NH-AIAN) will consistently be decreased across all MGRAs in the county | A decrease in NH-AIAN across all MGRAs in the county forces a significant amount of NH-AIAN into MGRAs where NH-AIAN is not the smallest category |
+| `largest_difference` | The categories that were rounded up the most (typically NH-AIAN) will consistently be decreased across all MGRAs in the county | A decrease in NH-AIAN across all MGRAs in the county heavily concentrates NH-AIAN into MGRAs where NH-AIAN is not the category with the most rounding up |
+| `largest` | The largest categories (typically Hispanic or NH-White) will consistently be decrease across all MGRAs in the county | A decrease in Hispanic\NH-White across all MGRAs in the county forces a significant amount of Hispanic\NH-White into MGRAs where Hispanic\NH-White is not the largest category |
+
+None of the above changes are acceptable, as they result in ASE data can deviate from the ACS beyond the listed margins of errors. Therefore, the `weighted_random` methodology is used instead.
+
+TODO
 
 ## Two-dimensional rounding/integerization (`integerize_2d()`)
 
