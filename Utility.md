@@ -27,14 +27,14 @@ There are four different methodologies, used in `integerize_1d()`. Each methodol
 5. Resolve rounding error using one of the four methodologies (`largest`, `smallest`, `largest_difference`, or `weighted_random`)
 
 For each methodology, start by computing the amount of rounding error (aka `e`) by subtracting the sum of the post-rounding values and the control value. The following facts always hold true for `e`:
-* `e` is a non-negative integer. Since we always round up, each data point can result in deviations in the range of `[0, 1)`. The sum of non-negative values is also non-negative. Additionally, since the pre and post-rounding data both sum to a non-negative integer, the sum of the difference must also be a non-negative integer
+* `e` is a non-negative integer. Since we always round up, each data point can result in deviations in the range of `[0, 1)`. The sum of non-negative values is also non-negative. Additionally, since the pre/post-rounding data both sum to a non-negative integer, the sum of the difference must also be a non-negative integer
 * `e` is less than or equal to the number of non-zero data points in the post-rounding data. If a data point is zero, rounding up does nothing. Thus, if we consider the number of non-zero data points (`n`), each each non-zero data point can result in deviations in the range of `[0, 1)`, then the maximum deviation is in the range of `[0*n, 1*n)`. In other words, the maximum possible deviation of `n` is guaranteed to be less than `e`
 
 Now with `e` in hand, we choose a set of data points to decrease by one in order to resolve rounding error. This is where the differing methodologies comes into play:
 1. 'largest': Choose the `e` largest data points and decrease them by one
 2. 'smallest': Choose the `e` smallest non-zero data points and decrease them by one
-3. 'largest_difference': Compute the difference between pre and post-rounding values. Choose the `e` data points which had the largest difference between pre and post-rounding values
-4. 'weighted_random': The default methodology. Compute the difference between pre and post-rounding values. Using a seeded random generator, choose `e` data points without replacement while using the difference as weights. Or in other words, the larger the difference between per and post-rounding values, the more likely the data point is to be chosen
+3. 'largest_difference': Compute the difference between pre/post-rounding values. Choose the `e` data points which had the largest difference between pre and post-rounding values
+4. 'weighted_random': The default methodology. Compute the difference between pre/post-rounding values. Using a seeded random generator, choose `e` data points without replacement while using the difference as weights. Or in other words, the larger the difference between per and post-rounding values, the more likely the data point is to be chosen
 
 In case of ties, all methodologies break ties by taking either the first occurrence (`smallest`) or the last occurrence (`largest` and `largest_difference`) . The `weighted_random` methodology will never have ties as it uses random sampling
 
@@ -53,11 +53,11 @@ Additionally, keep in mind that this ASE balancing is all a zero-sum game, that 
 | --- | --- | --- |
 | `smallest` | The smallest categories (typically NH-AIAN) will consistently be decreased across all MGRAs in the county | A decrease in NH-AIAN across all MGRAs in the county forces a significant amount of NH-AIAN into MGRAs where NH-AIAN is not the smallest category |
 | `largest_difference` | The categories that were rounded up the most (typically NH-AIAN) will consistently be decreased across all MGRAs in the county | A decrease in NH-AIAN across all MGRAs in the county heavily concentrates NH-AIAN into MGRAs where NH-AIAN is not the category with the most rounding up |
-| `largest` | The largest categories (typically Hispanic or NH-White) will consistently be decrease across all MGRAs in the county | A decrease in Hispanic\NH-White across all MGRAs in the county forces a significant amount of Hispanic\NH-White into MGRAs where Hispanic\NH-White is not the largest category |
+| `largest` | The largest categories (typically Hispanic or NH-White) will consistently be decrease across all MGRAs in the county | A decrease in Hispanic/NH-White across all MGRAs in the county forces a significant amount of Hispanic/NH-White into MGRAs where Hispanic/NH-White is not the largest category |
 
-None of the above changes are acceptable, as they result in ASE data can deviate from the ACS beyond the listed margins of errors. Therefore, the `weighted_random` methodology is used instead.
+None of the above changes are acceptable, as they result in ASE data can deviate from the ACS beyond the listed margins of errors. Therefore, the `weighted_random` methodology is used instead. The main difference of course being that the `weighted_random` methodology does not consistently choose the exact same ASE categories, only that it mostly does so.
 
-TODO
+In other words, in some Census Tracts, `smallest` and `largest_difference` will always choose NH-AIAN as the smallest category. This means that in Census Tracts which should have a tiny but non-zero amount of NH-AIAN, they are instead set to zero when adjusting for rounding error. `weighted_random` on the other hand, as it is a probabilistic method, will usually but not always choose NH-AIAN as the category, which means that some MGRAs keep their NH-AIAN and the Census Tract ends up with a tiny but non-zero amount of NH-AIAN, as it should be. So, when using `weighted_random`, every Census Tract should have a distribution which better matches the ACS, and therefore when aggregated should better match the regional controls, which means less re-distribution needs to be done.
 
 ## Two-dimensional rounding/integerization (`integerize_2d()`)
 
