@@ -34,7 +34,7 @@ Now with `e` in hand, we choose a set of data points to decrease by one in order
 1. 'largest': Choose the `e` largest data points and decrease them by one
 2. 'smallest': Choose the `e` smallest non-zero data points and decrease them by one
 3. 'largest_difference': Compute the difference between pre/post-rounding values. Choose the `e` data points which had the largest difference between pre and post-rounding values
-4. 'weighted_random': The default methodology. Compute the difference between pre/post-rounding values. Using a seeded random generator, choose `e` data points without replacement while using the difference as weights. Or in other words, the larger the difference between per and post-rounding values, the more likely the data point is to be chosen
+4. 'weighted_random': The default methodology. Compute the difference between pre/post-rounding values. Using a seeded random generator, choose `e` data points without replacement while using the difference as weights. Or in other words, the larger the difference between pre and post-rounding values, the more likely the data point is to be chosen
 
 In case of ties, all methodologies break ties by taking either the first occurrence (`smallest`) or the last occurrence (`largest` and `largest_difference`) . The `weighted_random` methodology will never have ties as it uses random sampling
 
