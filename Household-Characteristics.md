@@ -1,7 +1,7 @@
 # Inputs
 
 | Input                                                 | Module Source          | Usage                                                             |
-|-------------------------------------------------------|------------------------|-------------------------------------------------------------------| 
+|-------------------------------------------------------|------------------------|-------------------------------------------------------------------|
 | MGRA cross-reference (`[inputs].[mgra]`)              | Startup                | Used to merge MGRA-level values with census tract rates           |
 | Households in each MGRA (`[outputs].[hh]`)            | Housing and Households | Used to generate household characteristics                        |
 | Household population in each MGRA (`[outputs].[hhp]`) | Housing and Households | Used to balance household size implied household population       |
@@ -9,12 +9,15 @@
 | Census tract households by size distribution          | External (ACS)         | Apply to households to create households by size categories       |
 
 ## MGRA cross-reference (`[inputs].[mgra]`)
+
 See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
 
 ## Households in each MGRA (`[outputs].[hh]`)
+
 See [Housing and Households](https://github.com/SANDAG/Estimates-Program/wiki/Housing-and-Households).
 
 ## Household population in each MGRA (`[outputs].[hhp]`)
+
 See [Housing and Households](https://github.com/SANDAG/Estimates-Program/wiki/Housing-and-Households).
 
 ## Census tract household income distribution
@@ -58,9 +61,11 @@ Each row of this table contains the following information:
 | `[value]`          | Number of households                                             |
 
 ## Households by income category in each MGRA
+
 MGRA households by income category. Calculated by applying census tract distributions to households.
 
 ## Households by size category in each MGRA
+
 MGRA households by size category. Calculated by applying census tract distributions to households. Adjusts size categories within MGRAs such that the implied household population range (min-max) contains the actual MGRA household population value.
 
 For example, within a MGRA with 10 households of size one, 10 households of size two, ..., 10 households of size 7+, the minimum amount of household population would be 1x10 + 2x20 + ... + 7x10 = 280. The maximum amount of household population, assuming the 7+ category all average 11 people (see [issue #112](https://github.com/SANDAG/Estimates-Program/issues/112)), would be 1x10 + 2x20 + ... + 11x10 = 320. The actual amount of household population in this MGRA must be between these two values. If it is not, the households in size categories are adjusted until the condition is satisfied.

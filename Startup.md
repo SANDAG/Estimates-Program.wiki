@@ -10,8 +10,9 @@ Create the Master Geographic Reference Area (MGRA) geography and cross-reference
 
 ## Special MGRAs (`[inputs].[special_mgras]`)
 
-MGRAs may contain special kinds of population and must be treated differently. Currently, only one type of special MGRA population is accounted for by SANDAG's Estimates Program, defined in this output table: 
-1. MGRAs with prison population, aka `Group Quarters - Institutional Correctional Facilities`, that have age and/or sex restrictions due to being strictly juvenile, adult, male, or female only facilities.
+MGRAs may contain special kinds of population and must be treated differently. Currently, only one type of special MGRA population is accounted for by SANDAG's Estimates Program, defined in this output table:
+
+1.  MGRAs with prison population, aka `Group Quarters - Institutional Correctional Facilities`, that have age and/or sex restrictions due to being strictly juvenile, adult, male, or female only facilities.
 
 Each row of this table contains the following information:
 

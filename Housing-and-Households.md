@@ -1,13 +1,14 @@
 # Inputs
 
 | Input                                          | Module Source  | Usage                                                                              |
-|------------------------------------------------|----------------|------------------------------------------------------------------------------------| 
+|------------------------------------------------|----------------|------------------------------------------------------------------------------------|
 | MGRA cross-reference (`[inputs].[mgra]`)       | Startup        | Used to merge MGRA values with census tract rates and city controls                |
 | Point geometry housing stock by land use       | External (LUDU)| Generate counts of housing units by structure type within each MGRA                |
 | Census tract occupancy rates by structure type | External (ACS) | Apply to housing units to create households by structure type within each MGRA     |
 | City total occupancy rate controls             | External (DOF) | Adjust households to match overall occupancy rate by city                          |
 
 ## MGRA cross-reference (`[inputs].[mgra]`)
+
 See [Startup](https://github.com/SANDAG/Estimates-Program/wiki/Startup).
 
 ## Point geometry housing stock by land use
@@ -58,7 +59,9 @@ City-level total occupancy controls are directly pulled from the [California Dep
 ```
 
 # Outputs
+
 ## Housing by structure type in each MGRA (`[outputs].[hs]`)
+
 MGRA housing stock by structure type. Generated from SANDAG's LUDU point layer, mapping land use codes to structure types.
 
 Each row of this table contains the following information:
@@ -72,6 +75,7 @@ Each row of this table contains the following information:
 | `[value]`          | Number of housing units                                          |
 
 ## Households by structure type in each MGRA (`[outputs].[hh]`)
+
 MGRA households by structure type. Calculated by applying census tract occupancy rates by structure type to MGRA housing stock by structure type and controlling overall occupancy rates at the city-level to controls from the DOF.
 
 Each row of this table contains the following information:
